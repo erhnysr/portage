@@ -25,7 +25,7 @@ import {
 } from "./portage";
 
 // PortageMintForwarder (B1, executeMintWithMeta) on Arc testnet — the EIP-712 verifying
-// contract for the PayoutMeta binding. See CLAUDE.md "Deployed addresses".
+// contract for the PayoutMeta binding. See AGENTS.md "Deployed addresses".
 export const FORWARDER_ADDRESS = "0x65473aF9a6006C20C100F6dBA174657b8D88aaed" as const;
 
 const forwarderAbi = parseAbi([

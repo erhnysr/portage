@@ -91,7 +91,7 @@ keep the current behavior.
 
 ## 6. Deploy runbook (to be run by the owner, never by an assistant)
 
-Run from your own terminal; the keystore needs a TTY (see `CLAUDE.md`, gotcha 1). Re-check every
+Run from your own terminal; the keystore needs a TTY (see `AGENTS.md`, gotcha 1). Re-check every
 value against section 1 before running.
 
 ```bash
@@ -110,4 +110,4 @@ forge script script/Deploy.s.sol:Deploy \
 
 After deploy the multisig calls `ledger.setCreditor(router)`, `ledger.setDebitor(engine)`,
 `router.setForwarder(forwarder)`, `registry.setGuardian(guardian)`; then re-verify wiring with the
-`cast call` checks in `CLAUDE.md`, verify all five contracts on the explorer, and run the capped test.
+`cast call` checks in `AGENTS.md`, verify all five contracts on the explorer, and run the capped test.

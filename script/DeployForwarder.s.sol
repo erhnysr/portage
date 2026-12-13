@@ -53,7 +53,7 @@ contract DeployForwarder is Script {
         console2.log("Router (unchanged):     ", router);
         console2.log("NEW PortageMintForwarder:", address(forwarder));
         console2.log("Router.setForwarder ->  ", address(forwarder));
-        console2.log("Update SDK config PORTAGE_ARC_TESTNET.mintForwarder + CLAUDE.md with this address.");
+        console2.log("Update SDK config PORTAGE_ARC_TESTNET.mintForwarder + AGENTS.md with this address.");
         console2.log("==================================================");
     }
 
