@@ -13,7 +13,7 @@ import {PortageMintForwarder} from "../contracts/periphery/PortageMintForwarder.
 /// @notice Deploys the Portage v0.1 stack on Arc Testnet in dependency order and wires it:
 ///         creditor = Router, debitor = PayoutEngine, Router.forwarder = Forwarder.
 ///
-/// @dev Run from a SEPARATE terminal (see CLAUDE.md — Arc + keystore need a real TTY):
+/// @dev Run from a SEPARATE terminal (see AGENTS.md — Arc + keystore need a real TTY):
 ///
 ///   forge script script/Deploy.s.sol:Deploy \
 ///     --rpc-url "$ARC_RPC_URL" \
