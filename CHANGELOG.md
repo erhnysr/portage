@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Repo
+- CI (`.github/workflows/ci.yml`): Foundry build and full test suite, SDK typecheck and build,
+  and an `examples/` typecheck against the published SDK, on every push and pull request.
+- `AGENTS.md` replaces the old agent instructions file and adds code review rules for contract
+  changes (solvency, app isolation, idempotency, quarantine, mainnet deploy guard).
+- README: CI and npm badges, a Maintenance section, and the test count re-run on 2026-12-13
+  (246 passing, forge 1.5.1).
+
 ## 0.2.0 — SDK and site (2026-11)
 
 ### SDK (`@erhnysr/portage-sdk`)
