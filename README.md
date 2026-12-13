@@ -1,5 +1,10 @@
 # Portage
 
+[![CI](https://github.com/erhnysr/portage/actions/workflows/ci.yml/badge.svg)](https://github.com/erhnysr/portage/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@erhnysr/portage-sdk)](https://www.npmjs.com/package/@erhnysr/portage-sdk)
+[![npm downloads](https://img.shields.io/npm/dm/@erhnysr/portage-sdk)](https://www.npmjs.com/package/@erhnysr/portage-sdk)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Portage is cross-chain USDC payout consolidation infrastructure for Arc. Applications
 receive USDC from users on many source chains (Base Sepolia and other Circle Gateway
 domains), have those funds consolidated into a single per-app balance on Arc, and pay
@@ -16,7 +21,8 @@ Testnet.
 **Arc mainnet:** a capped, unaudited pilot is live (see [Deployment — Arc mainnet](#deployment--arc-mainnet-capped-pilot)).
 
 **Docs:** [Quickstart](docs/QUICKSTART.md) · [SDK](sdk/README.md) · [Architecture](docs/ARCHITECTURE.md) ·
-[Mainnet readiness](docs/MAINNET_READINESS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Mainnet readiness](docs/MAINNET_READINESS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) ·
+[Maintenance](#maintenance)
 
 ## How it works
 
@@ -142,7 +148,8 @@ forge build
 forge test
 ```
 
-The suite has **246 tests**, all passing (forge 1.5.1, 2026-11-05): **95** for the Portage
+The suite has **246 tests**, all passing (forge 1.5.1, re-run 2026-12-13; CI runs it on every
+push and pull request): **95** for the Portage
 core and periphery (including 14 mainnet-hardening tests), **85** for the conditional-escrow
 layer and **66** for the Arena. The core includes **12 invariant checks** across the
 Ledger, PayoutEngine, and periphery — covering conservation (custody plus quarantine
@@ -202,13 +209,36 @@ Defaults target the Arc Testnet v0.1 deployment above. In v0.1 the `PayoutMeta` 
 attributes a deposit to an app and account is delivered out of band and bound to the
 transfer by an EIP-712 signature, as described under [How it works](#how-it-works).
 
+## Maintenance
+
+Portage is maintained by [@erhnysr](https://github.com/erhnysr).
+
+- **CI.** Every push and pull request runs the full Foundry suite (unit, fuzz and invariant
+  tests), the SDK typecheck and build, and a typecheck of `examples/` against the published
+  SDK ([workflow](.github/workflows/ci.yml)).
+- **Releases.** Each release is recorded in [CHANGELOG.md](CHANGELOG.md), tagged on GitHub
+  ([releases](https://github.com/erhnysr/portage/releases)) and published to npm as
+  [`@erhnysr/portage-sdk`](https://www.npmjs.com/package/@erhnysr/portage-sdk).
+- **Security.** Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md);
+  the first answer comes within 72 hours.
+- **Road to production.** Open findings and the audit scope are tracked in
+  [docs/MAINNET_READINESS.md](docs/MAINNET_READINESS.md) and
+  [docs/AUDIT_SCOPE.md](docs/AUDIT_SCOPE.md).
+- **Bugs and questions.** Open an [issue](https://github.com/erhnysr/portage/issues).
+- **Agents and reviewers.** [AGENTS.md](AGENTS.md) holds the build steps, network facts and the
+  review rules for contract changes (solvency, app isolation, idempotency, quarantine).
+
 ## Repository layout
 
 - `contracts/core/` — immutable Core: `AppRegistry`, `Ledger`, `PayoutEngine`.
 - `contracts/periphery/` — `PortageRouter`, `PortageMintForwarder`.
 - `contracts/lib/`, `contracts/interfaces/` — supporting libraries and interfaces.
+- `contracts/conditions/`, `contracts/arena/` — conditional-settlement layer and the Arena
+  (Coliseum) contracts.
 - `script/` — deploy scripts.
 - `test/` — unit, fuzz, and invariant tests.
-- `sdk/` — TypeScript SDK.
+- `sdk/` — TypeScript SDK. `examples/` — runnable SDK examples.
+- `apps/arena/` — Arena (Coliseum) frontend, built on the SDK.
 - `web/` — landing page (Next.js).
 - `docs/ARCHITECTURE.md` — design document, kept in sync with the contracts.
+- `AGENTS.md` — build, deploy and review instructions for contributors and coding agents.
