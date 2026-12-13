@@ -5,6 +5,8 @@
 ### Repo
 - CI (`.github/workflows/ci.yml`): Foundry build and full test suite, SDK typecheck and build,
   and an `examples/` typecheck against the published SDK, on every push and pull request.
+- Release workflow (`.github/workflows/release.yml`): creates the GitHub release for a `v*` tag,
+  with notes from the matching CHANGELOG section; can also be run by hand to tag an earlier commit.
 - `AGENTS.md` replaces the old agent instructions file and adds code review rules for contract
   changes (solvency, app isolation, idempotency, quarantine, mainnet deploy guard).
 - README: CI and npm badges, a Maintenance section, and the test count re-run on 2026-12-13
