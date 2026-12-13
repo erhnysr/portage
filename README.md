@@ -216,9 +216,10 @@ Portage is maintained by [@erhnysr](https://github.com/erhnysr).
 - **CI.** Every push and pull request runs the full Foundry suite (unit, fuzz and invariant
   tests), the SDK typecheck and build, and a typecheck of `examples/` against the published
   SDK ([workflow](.github/workflows/ci.yml)).
-- **Releases.** Each release is recorded in [CHANGELOG.md](CHANGELOG.md), tagged on GitHub
-  ([releases](https://github.com/erhnysr/portage/releases)) and published to npm as
-  [`@erhnysr/portage-sdk`](https://www.npmjs.com/package/@erhnysr/portage-sdk).
+- **Releases.** Each release is recorded in [CHANGELOG.md](CHANGELOG.md), tagged and published
+  as a [GitHub release](https://github.com/erhnysr/portage/releases) by the
+  [Release workflow](.github/workflows/release.yml) with notes taken from the changelog, and
+  published to npm as [`@erhnysr/portage-sdk`](https://www.npmjs.com/package/@erhnysr/portage-sdk).
 - **Security.** Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md);
   the first answer comes within 72 hours.
 - **Road to production.** Open findings and the audit scope are tracked in

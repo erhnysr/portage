@@ -46,6 +46,10 @@ cd sdk && npm ci && npm run typecheck && npm run build
 cd ../examples && npm install && npm run typecheck
 ```
 
+Releasing: bump `sdk/package.json`, add a `## <version>` section to `CHANGELOG.md`, publish
+the SDK to npm, then push a `v<version>` tag (or run the Release workflow by hand with the tag and
+commit). The Release workflow creates the GitHub release with that CHANGELOG section as notes.
+
 ---
 
 ## Arc Testnet — network facts (verified against docs.arc.io + gateway-api-testnet)
